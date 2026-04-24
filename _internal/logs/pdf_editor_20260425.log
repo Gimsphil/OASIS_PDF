@@ -1,0 +1,58 @@
+2026-04-25 04:52:19,588 [INFO] pdf_editor: === PDF 편집기 시작 ===
+2026-04-25 04:52:22,703 [INFO] pdf_editor: === PDF 편집기 시작 ===
+2026-04-25 05:01:49,311 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434
+2026-04-25 05:01:49,423 [DEBUG] urllib3.connectionpool: http://localhost:11434 "GET /api/tags HTTP/1.1" 200 1144
+2026-04-25 05:01:49,426 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434
+2026-04-25 05:01:49,431 [DEBUG] urllib3.connectionpool: http://localhost:11434 "GET /api/tags HTTP/1.1" 200 1144
+2026-04-25 05:01:59,851 [INFO] pdf_editor: === PDF 편집기 시작 ===
+2026-04-25 05:02:23,937 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434
+2026-04-25 05:02:23,947 [DEBUG] urllib3.connectionpool: http://localhost:11434 "GET /api/tags HTTP/1.1" 200 1144
+2026-04-25 05:02:23,949 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434
+2026-04-25 05:02:23,953 [DEBUG] urllib3.connectionpool: http://localhost:11434 "GET /api/tags HTTP/1.1" 200 1144
+2026-04-25 05:02:28,479 [INFO] pdf_editor: === PDF 편집기 시작 ===
+2026-04-25 05:02:56,720 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434
+2026-04-25 05:02:56,740 [DEBUG] urllib3.connectionpool: http://localhost:11434 "GET /api/tags HTTP/1.1" 200 1144
+2026-04-25 05:02:56,743 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434
+2026-04-25 05:02:56,750 [DEBUG] urllib3.connectionpool: http://localhost:11434 "GET /api/tags HTTP/1.1" 200 1144
+2026-04-25 05:03:01,731 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434
+2026-04-25 05:05:01,751 [ERROR] workers.ollama_analysis_worker: OllamaAnalysisWorker 실패
+Traceback (most recent call last):
+  File "urllib3\connectionpool.py", line 534, in _make_request
+  File "urllib3\connection.py", line 571, in getresponse
+  File "http\client.py", line 1395, in getresponse
+  File "http\client.py", line 325, in begin
+  File "http\client.py", line 286, in _read_status
+  File "socket.py", line 706, in readinto
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "requests\adapters.py", line 645, in send
+  File "urllib3\connectionpool.py", line 841, in urlopen
+  File "urllib3\util\retry.py", line 490, in increment
+  File "urllib3\util\util.py", line 39, in reraise
+  File "urllib3\connectionpool.py", line 787, in urlopen
+  File "urllib3\connectionpool.py", line 536, in _make_request
+  File "urllib3\connectionpool.py", line 367, in _raise_timeout
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "workers\ollama_analysis_worker.py", line 31, in run
+    result = self._fn(*self._args, **self._kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "utils\ollama_client.py", line 144, in summarize
+    return _chat(messages, model)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "utils\ollama_client.py", line 111, in _chat
+    r = requests.post(
+        ^^^^^^^^^^^^^^
+  File "requests\api.py", line 115, in post
+  File "requests\api.py", line 59, in request
+  File "requests\sessions.py", line 592, in request
+  File "requests\sessions.py", line 706, in send
+  File "requests\adapters.py", line 691, in send
+requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)
+2026-04-25 05:05:30,059 [DEBUG] urllib3.connectionpool: Starting new HTTP connection (1): localhost:11434

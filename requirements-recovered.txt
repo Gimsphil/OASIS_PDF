@@ -1,0 +1,17 @@
+PySide6
+PyMuPDF==1.25.2
+Pillow==11.2.1
+numpy==2.2.5
+opencv-python==4.11.0.86
+pytesseract==0.3.13
+python-docx
+pdf2zh
+transformers
+torch
+sentencepiece
+ollama==0.6.1
+opendataloader-pdf==2.1.1
+pdfminer.six==20250416
+pikepdf
+requests
+pywin32
